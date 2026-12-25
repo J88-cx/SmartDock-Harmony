@@ -93,7 +93,11 @@ export class AppDrawerSearchUtils {
       return undefined;
     }
 
-    const normalizedTokens = AppDrawerSearchUtils.tokens(AppDrawerSearchUtils.normalizeForSearch(trimmed));
+    // The fuzzy index is ASCII-only. Dropping non-ASCII query characters
+    // would turn a mixed-language search into an unrelated Latin-only search.
+    // Keep those queries on the raw, case-insensitive name/bundle matches.
+    const normalizedTokens: string[] = /[^\x00-\x7F]/.test(trimmed) ? [] :
+      AppDrawerSearchUtils.tokens(AppDrawerSearchUtils.normalizeForSearch(trimmed));
     return {
       lowered: trimmed.toLowerCase(),
       normalizedCompact: normalizedTokens.join(''),
