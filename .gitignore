@@ -1,0 +1,14 @@
+.hvigor/
+.idea/
+**/build/
+**/oh_modules/
+local.properties
+*.hap
+*.hsp
+*.p12
+*.jks
+*.keystore
+*.pem
+*.key
+.env*
+*.log

@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "SmartDock Harmony module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "SmartDock Harmony desktop shell"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "SmartDock"
+    }
+  ]
+}
